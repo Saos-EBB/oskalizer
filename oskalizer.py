@@ -9,6 +9,7 @@ Braucht: python-evdev, pygame und Lesezugriff auf /dev/input/* (Gruppe `input`).
 # --- CONFIG ----------------------------------------------------------------
 
 KEYBOARD_MATCH = "blackwidow"   # case-insensitive substring im Geraetenamen
+FALLBACK_INTERNAL = True        # externe nicht da? dann die interne Tastatur nehmen
 GRAB_MOUSE     = True
 
 EXIT_HOLD_SECONDS = 5.0
@@ -60,7 +61,8 @@ def is_internal_keyboard(device):
 def find_devices():
     """Liefert (keyboards, pointers). Razer haengt mehrere event-Nodes an den
     gleichen Namen (Keys + Media/Macro) - wir nehmen bewusst ALLE.
-    Ohne externe Tastatur kommt die interne in die Liste."""
+    Ohne externe Tastatur kommt die interne in die Liste
+    (nur wenn FALLBACK_INTERNAL an ist)."""
     keyboards, internal, pointers = [], [], []
     needle = KEYBOARD_MATCH.lower()
     denied = 0
@@ -77,7 +79,7 @@ def find_devices():
 
         if needle in device.name.lower():
             keyboards.append(device)
-        elif is_internal_keyboard(device):
+        elif FALLBACK_INTERNAL and is_internal_keyboard(device):
             internal.append(device)
         elif GRAB_MOUSE and is_pointer(device):
             pointers.append(device)

@@ -241,6 +241,7 @@ Oben in `oskalizer.py`:
 
 ```python
 KEYBOARD_MATCH = "blackwidow"   # Teilstring im Gerätenamen, Groß-/Kleinschreibung egal
+FALLBACK_INTERNAL = True        # externe nicht da? dann die interne Tastatur nehmen
 GRAB_MOUSE     = True
 ```
 
@@ -259,6 +260,8 @@ die externe angesteckt ist.
 **Ohne externe Tastatur** nimmt das Tool beim Start die interne
 (Laptop-Tastatur am i8042-Controller, z.B. „AT Translated Set 2 keyboard“) und
 grabbt sie. Erkannt wird nur beim Start; anstecken während es läuft ändert nichts.
+`FALLBACK_INTERNAL = False` schaltet das ab: ohne externe Tastatur bricht der Start ab,
+die interne bleibt unangetastet.
 
 ## Starten und Beenden
 
