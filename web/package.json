@@ -5,6 +5,6 @@
     "build": "cp ../woerter.json public/woerter.json"
   },
   "dependencies": {
-    "nodemailer": "^10.1.0"
+    "nodemailer": "^10.6.1"
   }
 }
